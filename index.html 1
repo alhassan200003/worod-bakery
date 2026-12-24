@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مخبز الجدة ورود | متجر الطلبات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1b5e20;
+            --primary-dark: #103d14;
+            --accent: #9e2a2b;
+            --gold: #d9a441;
+            --bg-cream: #f5f7f3;
+            --card-bg: #ffffff;
+            --text-dark: #1c241d;
+            --success: #25d366;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg-cream); color: var(--text-dark); padding-bottom: 95px; }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white; text-align: center; padding: 22px 15px;
+            border-bottom: 4px solid var(--accent);
+        }
+        .brand-logo-wrap {
+            width: 92px; height: 92px; border-radius: 50%;
+            border: 3px solid var(--gold); background: #ffffff;
+            margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+        }
+        .brand-logo {
+            width: 100%; height: 100%; object-fit: cover; display: none;
+        }
+        .brand-badge {
+            color: var(--primary-dark); font-weight: 800; font-size: 1rem;
+            line-height: 1.2; text-align: center; padding: 6px;
+        }
+        .brand-badge span {
+            display: block; color: var(--accent); font-size: 0.78rem; margin-top: 2px;
+        }
+        header h1 { font-size: 1.8rem; font-weight: 800; color: #ffffff; }
+        header p { font-size: 0.95rem; color: #e8f5e9; margin-top: 3px; }
+        .contact-bar {
+            display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .contact-link {
+            text-decoration: none; padding: 7px 14px; border-radius: 20px;
+            font-weight: 700; font-size: 0.9rem; color: white;
+        }
+        .call-link { background: var(--accent); color: #ffffff; }
+        .wa-link { background: var(--success); }
+
+        .tabs-bar {
+            display: flex; gap: 10px; overflow-x: auto; padding: 14px 15px 8px;
+            max-width: 900px; margin: 0 auto; scrollbar-width: none;
+        }
+        .tabs-bar::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            flex: 0 0 auto; background: #ffffff; color: var(--primary-dark);
+            border: 1.5px solid var(--gold); border-radius: 999px;
+            padding: 8px 18px; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+            white-space: nowrap; transition: 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--gold); color: var(--text-dark); border-color: var(--gold);
+        }
+
+        .container { max-width: 900px; margin: 10px auto 16px; padding: 0 15px; }
+        .section-title {
+            font-size: 1.15rem; font-weight: 800; color: var(--primary-dark);
+            margin: 16px 0 10px; padding-right: 10px;
+            border-right: 4px solid var(--accent);
+        }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 15px; }
+        .empty-section {
+            background: #ffffff; border: 1px dashed #c5d3c5; border-radius: 12px;
+            padding: 18px; text-align: center; color: #5a6b5c; font-size: 0.95rem;
+        }
+        .product-card {
+            background: var(--card-bg); border-radius: 14px; overflow: hidden;
+            border: 1px solid #dce6dc;
+            box-shadow: 0 3px 10px rgba(27, 94, 32, 0.08);
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .product-img { width: 100%; height: 140px; object-fit: cover; background: #e8efe8; }
+        .product-info { padding: 12px; text-align: center; }
+        .product-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 5px; }
+        .product-price { color: var(--accent); font-weight: 800; margin-bottom: 10px; }
+        .add-btn {
+            background: var(--primary); color: white; border: none; width: 100%;
+            padding: 9px; border-radius: 8px; cursor: pointer; font-weight: 700;
+        }
+        .add-btn:hover { background: var(--primary-dark); }
+        .cart-bar {
+            position: fixed; bottom: 0; left: 0; right: 0; background: var(--primary-dark);
+            color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
+            border-top: 3px solid var(--accent);
+        }
+        .open-cart-btn {
+            background: var(--gold); color: var(--text-dark); border: none;
+            padding: 9px 18px; border-radius: 8px; font-weight: 800; cursor: pointer;
+        }
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+            justify-content: center; align-items: center; padding: 15px; z-index: 200;
+        }
+        .modal-content {
+            background: white; width: 100%; max-width: 440px; border-radius: 15px;
+            padding: 20px; max-height: 90vh; overflow-y: auto; border-top: 5px solid var(--primary);
+        }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+        .form-group { margin-top: 10px; }
+        .form-group input, .form-group select { width: 100%; padding: 9px; border: 1px solid #c5d3c5; border-radius: 8px; margin-top: 4px; }
+        .whatsapp-btn {
+            background: var(--success); color: white; border: none; width: 100%;
+            padding: 12px; border-radius: 10px; font-weight: 800; margin-top: 14px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand-logo-wrap">
+            <img id="brand-logo" class="brand-logo" src="" alt="شعار الجدة ورود">
+            <div id="brand-badge" class="brand-badge">الجدة ورود<span>مخبز تقليدي</span></div>
+        </div>
+        <h1>مخبز الجدة ورود</h1>
+        <p>مخبوزات طازجة يومياً وطلبات خاصة بأعلى جودة</p>
+        <div class="contact-bar">
+            <a class="contact-link call-link" href="tel:783535060">اتصال: 783535060</a>
+            <a class="contact-link wa-link" href="https://api.whatsapp.com/send?phone=967783535060" target="_blank" rel="noopener noreferrer">واتساب الطلبات</a>
+        </div>
+    </header>
+
+    <nav class="tabs-bar" id="tabs-bar">
+        <button class="tab-btn active" data-tab="all" onclick="setTab('all')">الكل</button>
+        <button class="tab-btn" data-tab="pastries" onclick="setTab('pastries')">معجنات وفطائر</button>
+        <button class="tab-btn" data-tab="sweets" onclick="setTab('sweets')">حلويات</button>
+        <button class="tab-btn" data-tab="special" onclick="setTab('special')">طلبات خاصة</button>
+    </nav>
+
+    <div class="container" id="store-content"></div>
+
+    <div class="cart-bar">
+        <div>السلة: <span id="cart-count">0</span> أصناف | الإجمالي: <span id="cart-total">0</span> ريال</div>
+        <button class="open-cart-btn" onclick="openCart()">إتمام الطلب</button>
+    </div>
+
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <h3>ملخص الطلب</h3>
+            <div id="cart-items-container"></div>
+            <div style="margin-top:10px;font-weight:800;color:var(--primary);">الإجمالي: <span id="modal-total">0</span> ريال</div>
+            <div class="form-group">
+                <label>الاسم</label>
+                <input type="text" id="customer-name" placeholder="اكتب اسمك">
+            </div>
+            <div class="form-group">
+                <label>طريقة الاستلام</label>
+                <select id="delivery-type" onchange="toggleAddress()">
+                    <option value="استلام من المحل">استلام من المحل</option>
+                    <option value="توصيل">توصيل</option>
+                </select>
+            </div>
+            <div class="form-group" id="address-group" style="display:none;">
+                <label>العنوان</label>
+                <input type="text" id="customer-address" placeholder="الحي / الشارع">
+            </div>
+            <button class="whatsapp-btn" onclick="sendToWhatsApp()">إرسال الطلب عبر الواتساب</button>
+            <button onclick="closeCart()" style="width:100%;margin-top:8px;padding:8px;border:none;background:#eee;border-radius:8px;">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        const whatsappNumber = "967783535060";
+
+        const LOGO_URL = "https://i.postimg.cc/5y6V7cFd/Screenshot-20261224-231908.jpg";
+        const SAMBOSA_URL = "https://i.postimg.cc/fbJfRBXd/IMG-20261217-WA0007(1).jpg";
+        const DHAMOOL_URL = "https://i.postimg.cc/jSzrk4C5/IMG-20261224-WA0006.jpg";
+
+        const logoImg = document.getElementById("brand-logo");
+        const logoBadge = document.getElementById("brand-badge");
+        if (LOGO_URL.trim()) {
+            logoImg.src = LOGO_URL;
+            logoImg.onload = () => {
+                logoImg.style.display = "block";
+                logoBadge.style.display = "none";
+            };
+        }
+
+        const sections = [
+            { key: "pastries", title: "معجنات وفطائر", empty: "لا توجد معجنات وفطائر حالياً." },
+            { key: "sweets", title: "حلويات", empty: "سيتم إضافة أصناف الحلويات قريباً." },
+            { key: "special", title: "طلبات خاصة", empty: "لا توجد طلبات خاصة حالياً." }
+        ];
+
+        const products = [
+            { id: 1, section: "pastries", name: "20 حبة سمبوسة عدس", price: 1200, img: SAMBOSA_URL },
+            { id: 2, section: "pastries", name: "20 حبة سمبوسة بطاط", price: 1200, img: SAMBOSA_URL },
+            { id: 3, section: "pastries", name: "20 حبة سمبوسة جبن", price: 1500, img: SAMBOSA_URL },
+            { id: 4, section: "pastries", name: "20 حبة سمبوسة دقه", price: 1500, img: SAMBOSA_URL },
+            { id: 5, section: "special", name: "ذمول (1 حبة)", price: 100, img: DHAMOOL_URL }
+        ];
+
+        let activeTab = "all";
+        let cart = {};
+
+        function setTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.tab === tab);
+            });
+            renderStore();
+        }
+
+        function renderCard(p) {
+            return `
+                <div class="product-card">
+                    <img class="product-img" src="${p.img}" alt="${p.name}">
+                    <div class="product-info">
+                        <div class="product-title">${p.name}</div>
+                        <div class="product-price">${p.price.toLocaleString()} ريال</div>
+                        <button class="add-btn" onclick="addToCart(${p.id})">+ أضف للسلة</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStore() {
+            const box = document.getElementById("store-content");
+            const visibleSections = activeTab === "all"
+                ? sections.filter(s => s.key === "pastries")
+                : sections.filter(s => s.key === activeTab);
+
+            box.innerHTML = visibleSections.map(sec => {
+                const items = products.filter(p => p.section === sec.key);
+                const body = items.length
+                    ? `<div class="products-grid">${items.map(renderCard).join("")}</div>`
+                    : `<div class="empty-section">${sec.empty}</div>`;
+                return `<h2 class="section-title">${sec.title}</h2>${body}`;
+            }).join("");
+        }
+
+        function addToCart(id) { cart[id] = (cart[id] || 0) + 1; updateCartUI(); }
+        function changeQty(id, d) { cart[id] += d; if (cart[id] <= 0) delete cart[id]; updateCartUI(); renderCartItems(); }
+
+        function updateCartUI() {
+            let count = 0, total = 0;
+            for (let id in cart) {
+                const p = products.find(x => x.id == id);
+                count += cart[id];
+                total += p.price * cart[id];
+            }
+            document.getElementById("cart-count").innerText = count;
+            document.getElementById("cart-total").innerText = total.toLocaleString();
+            document.getElementById("modal-total").innerText = total.toLocaleString();
+        }
+
+        function openCart() {
+            if (!Object.keys(cart).length) return alert("السلة فارغة");
+            renderCartItems();
+            document.getElementById("cart-modal").style.display = "flex";
+        }
+        function closeCart() { document.getElementById("cart-modal").style.display = "none"; }
+
+        function renderCartItems() {
+            const box = document.getElementById("cart-items-container");
+            box.innerHTML = Object.keys(cart).map(id => {
+                const p = products.find(x => x.id == id);
+                return `<div class="cart-item">
+                    <span>${p.name} (${cart[id]})</span>
+                    <div>
+                        <button onclick="changeQty(${id}, -1)">-</button>
+                        <button onclick="changeQty(${id}, 1)">+</button>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        function toggleAddress() {
+            document.getElementById("address-group").style.display =
+                document.getElementById("delivery-type").value === "توصيل" ? "block" : "none";
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById("customer-name").value.trim();
+            const type = document.getElementById("delivery-type").value;
+            const addr = document.getElementById("customer-address").value.trim();
+            if (!name) return alert("الرجاء إدخال الاسم");
+            if (type === "توصيل" && !addr) return alert("الرجاء إدخال العنوان");
+
+            let msg = "طلب جديد - مخبز الجدة ورود:\n";
+            let total = 0;
+            for (let id in cart) {
+                const p = products.find(x => x.id == id);
+                const sub = p.price * cart[id];
+                total += sub;
+                msg += `- ${p.name} × ${cart[id]} = ${sub} ريال\n`;
+            }
+            msg += `الإجمالي: ${total} ريال\nالاسم: ${name}\nالاستلام: ${type}`;
+            if (type === "توصيل") msg += `\nالعنوان: ${addr}`;
+            const url = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(msg)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        renderStore();
+    </script>
+</body>
+</html>
